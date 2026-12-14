@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataforge-backend"
+version = "0.1.0"
+description = "DataForge FastAPI backend (orchestrator for the Rust engine)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "pydantic-settings",
+    "python-multipart",
+    "pandas",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "alembic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "maturin"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
