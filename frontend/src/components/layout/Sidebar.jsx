@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { to: '/datasets', label: 'Datasets', icon: 'datasets' },
   { to: '/profiling', label: 'Data Profiling', icon: 'profiling' },
   { to: '/cleaning', label: 'Data Cleaning', icon: 'cleaning' },
+  { to: '/analytics', label: 'Analytics', icon: 'analytics' },
   { to: '/history', label: 'Processing History', icon: 'history' },
   { to: '/settings', label: 'Settings', icon: 'settings' },
 ]

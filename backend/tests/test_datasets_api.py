@@ -140,3 +140,16 @@ def test_preview_reports_missing_as_null(client, upload):
     ds = upload("missing_values.csv").json()
     rows = client.get(f"/api/datasets/{ds['id']}/preview").json()["rows"]
     assert rows[1]["age"] is None and rows[2]["score"] is None and rows[4]["age"] is None
+
+
+def test_duplicate_identical_upload_prevents_metadata_duplication(client, upload, settings):
+    first = upload("mixed.csv")
+    assert first.status_code == 201
+    dup = upload("mixed.csv")
+    assert dup.status_code == 409
+    assert dup.json()["error"]["code"] == "conflict"
+    assert client.get("/api/datasets").json()["total"] == 1
+    assert len(list(settings.upload_dir.glob("*.csv"))) == 1
+    # After deleting, uploading the same file again succeeds cleanly
+    assert client.delete(f"/api/datasets/{first.json()['id']}").status_code == 204
+    assert upload("mixed.csv").status_code == 201

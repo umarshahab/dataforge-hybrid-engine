@@ -71,6 +71,10 @@ export function DashboardPage() {
             <Icon name="cleaning" className="w-4 h-4" />
             Clean Dataset
           </Button>
+          <Button variant="outline" size="sm" onClick={() => navigate('/analytics')}>
+            <Icon name="analytics" className="w-4 h-4" />
+            Analytics
+          </Button>
           <Button variant="ghost" size="sm" onClick={reload}>
             <Icon name="refresh" className="w-4 h-4" />
           </Button>

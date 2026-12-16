@@ -151,6 +151,7 @@ export function ProcessingHistoryPage() {
           <option value="upload">Upload</option>
           <option value="profile">Profile</option>
           <option value="clean">Clean</option>
+          <option value="analytics">Analytics</option>
         </select>
 
         <select

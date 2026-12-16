@@ -37,6 +37,17 @@ export function Icon({ name, className = 'w-4 h-4' }) {
           <rect x="17" y="13" width="3" height="4" rx="0.5" />
         </svg>
       )
+    case 'analytics':
+      return (
+        <svg {...props}>
+          <path d="M3 3v18h18" />
+          <path d="m7 14 4-4 4 3 5-6" />
+          <circle cx="7" cy="14" r="1" />
+          <circle cx="11" cy="10" r="1" />
+          <circle cx="15" cy="13" r="1" />
+          <circle cx="20" cy="7" r="1" />
+        </svg>
+      )
     case 'cleaning':
       return (
         <svg {...props}>

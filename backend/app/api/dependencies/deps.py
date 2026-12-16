@@ -6,6 +6,7 @@ from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
+from app.services.analytics_service import AnalyticsService
 from app.services.cleaning_service import CleaningService
 from app.services.dashboard_service import DashboardService
 from app.services.dataset_service import DatasetService
@@ -54,6 +55,13 @@ def get_cleaning_service(
 ) -> CleaningService:
     st = request.app.state
     return CleaningService(db, datasets, st.storage, st.engine, jobs)
+
+
+def get_analytics_service(
+    datasets: DatasetService = Depends(get_dataset_service),
+    jobs: JobService = Depends(get_job_service),
+) -> AnalyticsService:
+    return AnalyticsService(datasets, jobs)
 
 
 def get_dashboard_service(db: Session = Depends(get_db)) -> DashboardService:

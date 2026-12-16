@@ -27,11 +27,12 @@ Source of truth for shapes: `backend/app/schemas/*.py` (Pydantic). This file sum
 | GET | `/datasets/{id}/statistics` | numeric descriptive stats (profiles on demand if needed) |
 | POST | `/datasets/{id}/clean` | body `CleanRequest`; `dry_run: true` previews without saving → CleanResponse |
 | GET | `/datasets/{id}/cleaning-history` | cleanings where this dataset was the source or the result |
-| GET | `/jobs` | query: `status, operation(upload\|profile\|clean), dataset_id, sort_by, sort_dir, page, page_size` |
+| POST | `/datasets/{id}/analytics` | body `AnalyticsRequest` (`eda_summary`, `correlation`, `distribution`, `outliers`, `groupby`, `relationship`) → AnalyticsResponse |
+| GET | `/jobs` | query: `status, operation(upload\|profile\|clean\|analytics), dataset_id, sort_by, sort_dir, page, page_size` |
 | GET | `/jobs/{id}` | JobOut |
 | GET | `/settings` | app/env/db/engine/storage status (no secrets, no paths) |
 
-Not implemented yet (do **not** build UI for them): analytics (`POST /datasets/{id}/analytics`), machine learning (`/ml/*`).
+Not implemented yet (do **not** build UI for them): machine learning (`/ml/*`).
 
 ## Cleaning request
 ```json
@@ -56,4 +57,4 @@ Response (`CleanResponse`): `report` (per-operation rows/columns/values changed 
 - Missing cell tokens (case-insensitive, trimmed): empty, `NA`, `N/A`, `NaN`, `null`.
 - Column dtypes: `integer, float, boolean, datetime (ISO-8601 only), string, empty`.
 - Dataset `status`: `ready` → `profiled`. `kind`: `original` | `processed`.
-- Job `status`: `pending, running, completed, failed, cancelled` (currently only running/completed/failed occur). `operation`: `upload, profile, clean`.
+- Job `status`: `pending, running, completed, failed, cancelled` (currently only running/completed/failed occur). `operation`: `upload, profile, clean, analytics`.

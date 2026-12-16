@@ -22,6 +22,11 @@ const ROUTE_META = [
     crumbs: [{ label: 'Dashboard', to: '/' }, { label: 'Data Cleaning' }],
   },
   {
+    match: /^\/analytics$/,
+    title: 'Data Analytics',
+    crumbs: [{ label: 'Dashboard', to: '/' }, { label: 'Analytics' }],
+  },
+  {
     match: /^\/history$/,
     title: 'Processing History',
     crumbs: [{ label: 'Dashboard', to: '/' }, { label: 'Processing History' }],

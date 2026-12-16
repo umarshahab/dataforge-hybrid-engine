@@ -6,7 +6,13 @@ from typing import Literal
 from fastapi import APIRouter, Depends, File, Query, Response, UploadFile
 from fastapi.responses import FileResponse
 
-from app.api.dependencies.deps import get_cleaning_service, get_dataset_service, get_profiling_service
+from app.api.dependencies.deps import (
+    get_analytics_service,
+    get_cleaning_service,
+    get_dataset_service,
+    get_profiling_service,
+)
+from app.schemas.analytics import AnalyticsRequest, AnalyticsResponse
 from app.schemas.common import DatasetDetail, DatasetOut, ErrorResponse, Page, PreviewOut
 from app.schemas.processing import (
     CleanRequest,
@@ -15,6 +21,7 @@ from app.schemas.processing import (
     ProfileOut,
     StatisticsOut,
 )
+from app.services.analytics_service import AnalyticsService
 from app.services.cleaning_service import CleaningService
 from app.services.dataset_service import DatasetService
 from app.services.profiling_service import ProfilingService
@@ -30,7 +37,7 @@ def _detail(ds, service: DatasetService) -> DatasetDetail:  # noqa: ANN001
 
 
 @router.post("/upload", response_model=DatasetDetail, status_code=201,
-             responses={413: {"model": ErrorResponse}, 422: {"model": ErrorResponse}})  # fmt: skip
+             responses={409: {"model": ErrorResponse}, 413: {"model": ErrorResponse}, 422: {"model": ErrorResponse}})  # fmt: skip
 def upload_dataset(file: UploadFile = File(...), service: DatasetService = Depends(get_dataset_service)):
     ds = service.upload(file.filename, file.file)
     return _detail(ds, service)
@@ -119,3 +126,10 @@ def clean_dataset(
 @router.get("/{dataset_id}/cleaning-history", response_model=list[CleaningHistoryItem], responses=ERRORS)
 def cleaning_history(dataset_id: uuid.UUID, service: CleaningService = Depends(get_cleaning_service)):
     return service.history(dataset_id)
+
+
+@router.post("/{dataset_id}/analytics", response_model=AnalyticsResponse, responses=ERRORS)
+def run_analytics(
+    dataset_id: uuid.UUID, body: AnalyticsRequest, service: AnalyticsService = Depends(get_analytics_service)
+):
+    return service.analyze(dataset_id, body)

@@ -1,4 +1,5 @@
 export { default as api, ApiError } from './api'
+export { analyticsService } from './analytics'
 export { datasetsService } from './datasets'
 export { jobsService } from './jobs'
 export { dashboardService } from './dashboard'

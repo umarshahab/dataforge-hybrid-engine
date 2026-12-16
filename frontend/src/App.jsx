@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/layout/AppLayout'
 import { ThemeProvider } from './context/ThemeContext'
 import { ToastProvider } from './context/ToastContext'
+import { AnalyticsPage } from './pages/Analytics/AnalyticsPage'
 import { DashboardPage } from './pages/Dashboard/DashboardPage'
 import { DataCleaningPage } from './pages/DataCleaning/DataCleaningPage'
 import { DataProfilingPage } from './pages/DataProfiling/DataProfilingPage'
@@ -22,6 +23,7 @@ export default function App() {
               <Route path="/datasets/:id" element={<DatasetDetailPage />} />
               <Route path="/profiling" element={<DataProfilingPage />} />
               <Route path="/cleaning" element={<DataCleaningPage />} />
+              <Route path="/analytics" element={<AnalyticsPage />} />
               <Route path="/history" element={<ProcessingHistoryPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

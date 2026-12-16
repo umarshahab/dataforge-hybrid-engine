@@ -69,6 +69,7 @@ export function UploadDropzone({ onUploaded }) {
         ref={inputRef}
         type="file"
         accept=".csv,text/csv"
+        aria-label="Upload CSV file"
         className="hidden"
         onChange={(e) => handleFile(e.target.files?.[0])}
       />
@@ -87,7 +88,7 @@ export function UploadDropzone({ onUploaded }) {
             disabled={uploading}
             loading={uploading}
           >
-            {uploading ? 'Uploading...' : 'Select CSV file'}
+            {uploading ? 'Uploading...' : 'Upload Dataset'}
           </Button>
         </div>
 

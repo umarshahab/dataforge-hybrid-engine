@@ -66,6 +66,10 @@ export function DatasetDetailPage() {
             <Icon name="cleaning" className="w-4 h-4" />
             Clean
           </Button>
+          <Button variant="outline" size="sm" onClick={() => navigate(`/analytics?dataset=${dataset.id}`)}>
+            <Icon name="analytics" className="w-4 h-4" />
+            Analytics
+          </Button>
           <a
             href={datasetsService.downloadUrl(dataset.id)}
             download={dataset.original_filename}

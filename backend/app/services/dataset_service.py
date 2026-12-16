@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.config import Settings
-from app.core.errors import NotFoundError, ValidationFailed
+from app.core.errors import ConflictError, NotFoundError, ValidationFailed
 from app.models import Dataset, DatasetColumn, ProfilingResult
 from app.services.engine.base import DataEngine, EngineError, PreviewQuery
 from app.services.job_service import JobService
@@ -64,6 +64,15 @@ class DatasetService:
                     info = self.engine.inspect(saved.path)
                 except EngineError as exc:
                     raise ValidationFailed(str(exc)) from exc
+                existing = self.db.scalar(
+                    select(Dataset).where(
+                        Dataset.kind == "original",
+                        Dataset.original_filename == name,
+                        Dataset.checksum == saved.sha256,
+                    )
+                )
+                if existing is not None and self.storage.resolve(existing.kind, existing.stored_filename).is_file():
+                    raise ConflictError(f"Dataset '{name}' with identical content has already been uploaded.")
                 stored = self.storage.new_stored_name()
                 final = self.storage.commit(saved.path, "original", stored)
                 ds = Dataset(
